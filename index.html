@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For My Girl 🌸</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- SAKURA PALETTE & RESET --- */
+        :root {
+            --sakura-light: #fff0f5; /* Lavender Blush */
+            --sakura-pink: #ffc1cc;  /* Pink lembut */
+            --sakura-dark: #ff9aa2;  /* Pink agak tua dikit */
+            --text-color: #6d4c41;   /* Coklat warm (lebih aesthetic drpd hitam) */
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(180deg, #fff9fb 0%, #ffeef2 100%); /* Gradasi putih ke pink super tipis */
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* --- CARD STYLE (IPHONE AESTHETIC) --- */
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px 30px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(255, 183, 178, 0.2); /* Shadow pink tipis */
+            text-align: center;
+            width: 85%;
+            max-width: 320px;
+            z-index: 10; /* Biar di atas love-love */
+            position: relative;
+            border: 1px solid #fff;
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1 {
+            color: var(--text-color);
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #8d6e63;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .emoji-big {
+            font-size: 60px;
+            margin-bottom: 15px;
+            animation: floatEmoji 3s ease-in-out infinite;
+        }
+
+        /* --- BUTTON --- */
+        .btn-sakura {
+            background: var(--sakura-dark);
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(255, 154, 162, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-sakura:active {
+            transform: scale(0.95);
+        }
+
+        /* --- CONTENT SWITCHING --- */
+        .hidden { display: none; }
+        .fade-in { animation: fadeIn 0.8s forwards; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes floatEmoji {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* --- FLOATING HEARTS ANIMATION (CSS MURNI) --- */
+        .heart-container {
+            position: absolute;
+            bottom: -10vh;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none; /* Biar ga ngehalangin klik */
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -20px;
+            color: var(--sakura-pink);
+            font-size: 20px;
+            opacity: 0;
+            animation: floatUp linear forwards;
+        }
+
+        /* Variasi warna hati biar ga monoton */
+        .heart.shade1 { color: #ffb7b2; } /* Pink agak peach */
+        .heart.shade2 { color: #ff9aa2; } /* Pink agak merah dikit */
+        .heart.shade3 { color: #e2f0cb; } /* Hijau pastel dikit banget buat variasi (opsional) - ganti pink muda aja */
+        .heart.shade3 { color: #ffdac1; } /* Peach lembut */
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.5); opacity: 0; }
+            10% { opacity: 0.8; }
+            100% { transform: translateY(-100vh) scale(1.2); opacity: 0; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="heartContainer" class="heart-container"></div>
+
+    <div class="card">
+        <div id="screen1">
+            <div class="emoji-big">🌸</div>
+            <h1>Hai Cantik</h1>
+            <p>Coba klik tombol ini deh, aku punya magic dikit buat kamu.</p>
+            <button class="btn-sakura" onclick="startMagic()">Klik Aku</button>
+        </div>
+
+        <div id="screen2" class="hidden">
+            <div class="emoji-big">🥰</div>
+            <h1 style="color: #ff9aa2;">Wopyuuu Sayang!</h1>
+            <p>
+                Seperti HCl dan NaOH yang netralisasi,
+                 kamu seimbangkan semua chaos di hidupku<br>
+                <br>
+                <i>
+                  Kalau kamu molekul, aku mau jadi ikatan kovalen yang selalu nempel sama kamu
+                    Stay happy yaa!</i>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function startMagic() {
+            // 1. Ganti Layar
+            document.getElementById('screen1').classList.add('hidden');
+            const screen2 = document.getElementById('screen2');
+            screen2.classList.remove('hidden');
+            screen2.classList.add('fade-in');
+
+            // 2. Mulai Animasi Hati (Sakura Rain dari bawah)
+            // Kita bikin banyak hati muncul bertahap
+            let count = 0;
+            const totalHearts = 50; // Jumlah hati yang muncul
+            
+            const interval = setInterval(() => {
+                createHeart();
+                count++;
+                if (count >= totalHearts) {
+                    clearInterval(interval); // Berhenti bikin hati setelah jumlah tercapai
+                }
+            }, 100); // Muncul setiap 0.1 detik
+        }
+
+        function createHeart() {
+            const container = document.getElementById('heartContainer');
+            const heart = document.createElement('div');
+            
+            heart.classList.add('heart');
+            heart.innerHTML = '❤'; // Simbol hati teks (bukan emoji merah, biar bisa diwarnai CSS)
+            
+            // Randomize posisi horizontal (kiri-kanan)
+            heart.style.left = Math.random() * 100 + 'vw';
+            
+            // Randomize ukuran
+            const size = Math.random() * 20 + 15 + 'px'; // Ukuran antara 15px - 35px
+            heart.style.fontSize = size;
+            
+            // Randomize durasi terbang (biar ga barengan)
+            const duration = Math.random() * 3 + 4 + 's'; // Antara 4 sampai 7 detik
+            heart.style.animationDuration = duration;
+            
+            // Randomize warna (shade pink sakura)
+            const shades = ['shade1', 'shade2', 'shade3'];
+            const randomShade = shades[Math.floor(Math.random() * shades.length)];
+            heart.classList.add(randomShade);
+
+            container.appendChild(heart);
+
+            // Hapus elemen setelah animasi selesai biar ga berat di HP
+            setTimeout(() => {
+                heart.remove();
+            }, 7000);
+        }
+    </script>
+
+</body>
+</html>
